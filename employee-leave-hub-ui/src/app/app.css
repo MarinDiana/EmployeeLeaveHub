@@ -1,0 +1,32 @@
+nav {
+  background: #0f766e;
+  padding: 15px 25px;
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  border-radius: 8px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #facc15;
+}
+
+hr {
+  border: none;
+  height: 2px;
+  background: #0f766e;
+  margin: 15px 0 25px 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8fafc;
+}

@@ -1,0 +1,82 @@
+<h2>Departments</h2>
+
+<button class="add-btn" (click)="showForm = !showForm">
+  Add Department
+</button>
+
+<div class="form-box" *ngIf="showForm">
+  <h3>
+    {{ editMode ? 'Edit Department' : 'New Department' }}
+  </h3>
+  <input
+    placeholder="Department Name"
+    [(ngModel)]="newDepartment.departmentName">
+  <select [(ngModel)]="newDepartment.manager">
+    <option [ngValue]="null">
+      Fara manager
+    </option>
+    <option
+      *ngFor="let emp of employees"
+      [ngValue]="emp">
+      {{ emp.name }}
+    </option>
+  </select>
+
+  <input
+    type="number"
+    placeholder="Max Absent Employees"
+    [(ngModel)]="newDepartment.maxAbsentEmployees">
+
+  <button
+    class="save-btn"
+    *ngIf="!editMode"
+    (click)="addDepartment()">
+    Save
+  </button>
+
+  <button
+    class="update-btn"
+    *ngIf="editMode"
+    (click)="updateDepartment()">
+    Update
+  </button>
+</div>
+
+<p>
+  Total departamente: {{departments.length}}
+</p>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Manager</th>
+    <th>Max Absent Employees</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let department of departments">
+    <td>
+      {{department.deptId}}
+    </td>
+    <td>
+      {{department.departmentName}}
+    </td>
+    <td>
+      {{department.manager?.name}}
+    </td>
+    <td>
+      {{department.maxAbsentEmployees}}
+    </td>
+    <td>
+      <button class="edit-btn"
+              (click)="editDepartment(department)">
+        Edit
+      </button>
+      <button class="delete-btn"
+              (click)="deleteDepartment(department.deptId!)">
+        Delete
+      </button>
+    </td>
+  </tr>
+</table>

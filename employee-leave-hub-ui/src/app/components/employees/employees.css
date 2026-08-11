@@ -1,0 +1,90 @@
+h2 {
+  margin-bottom: 20px;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+table {
+  border-collapse: collapse;
+  margin-top: 20px;
+  width: 80%;
+}
+
+th {
+  background: #0f766e;
+  color: white;
+  padding: 10px;
+}
+
+td {
+  padding: 9px;
+  text-align: center;
+}
+
+tr:nth-child(even) {
+  background: #f1f5f9;
+}
+
+button:first-of-type {
+  background: #0f766e;
+  color: white;
+}
+
+td button:first-child {
+  background: #2563eb;
+  color: white;
+}
+
+td button:last-child {
+  background: #dc2626;
+  color: white;
+}
+
+.form-box {
+  background: white;
+  padding: 20px;
+  width: 350px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  margin: 20px 0;
+}
+
+.form-box input,
+.form-box select {
+  width: 90%;
+  padding: 8px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.add-btn,
+.save-btn {
+  background: #0f766e;
+  color: white;
+}
+
+.update-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.edit-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.delete-btn {
+  background: #dc2626;
+  color: white;
+}

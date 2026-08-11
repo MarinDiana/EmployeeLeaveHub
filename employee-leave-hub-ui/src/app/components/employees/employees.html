@@ -1,0 +1,95 @@
+<h2>Employees</h2>
+<button class="add-btn" (click)="showForm = !showForm">
+  Add Employee
+</button>
+
+<div class="form-box" *ngIf="showForm">
+  <h3>
+    {{ editMode ? 'Edit Employee' : 'New Employee' }}
+  </h3>
+  <input
+    placeholder="Name"
+    [(ngModel)]="newEmployee.name">
+  <input
+    placeholder="Email"
+    [(ngModel)]="newEmployee.email">
+  <input
+    placeholder="Password"
+    [(ngModel)]="newEmployee.password">
+  <label>
+    Role:
+  </label>
+  <select [(ngModel)]="newEmployee.role">
+    <option value="USER">
+      USER
+    </option>
+    <option value="DEPT_RESP">
+      DEPT_RESP
+    </option>
+    <option value="ADMIN">
+      ADMIN
+    </option>
+  </select>
+  <label>
+    Department:
+  </label>
+  <select [(ngModel)]="newEmployee.department.deptId">
+    <option
+      *ngFor="let dept of departments"
+      [ngValue]="dept.deptId">
+      {{dept.departmentName}}
+    </option>
+  </select>
+  <input
+    type="number"
+    placeholder="Annual Leave Days"
+    [(ngModel)]="newEmployee.annualLeaveDays">
+  <button
+    class="save-btn"
+    *ngIf="!editMode"
+    (click)="addEmployee()">
+    Save
+  </button>
+  <button
+    class="update-btn"
+    *ngIf="editMode"
+    (click)="updateEmployee()">
+    Update
+  </button>
+</div>
+<p>
+  Total angajati: {{employees.length}}
+</p>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Role</th>
+    <th>Department</th>
+    <th>Available Days</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let employee of employees">
+    <td>{{employee.emplId}}</td>
+    <td>{{employee.name}}</td>
+    <td>{{employee.email}}</td>
+    <td>{{employee.role}}</td>
+    <td>{{employee.departmentName}}</td>
+    <td>{{employee.availableLeaveDays}}</td>
+
+    <td>
+      <button class="edit-btn"
+              (click)="editEmployee(employee)">
+        Edit
+      </button>
+      <button class="delete-btn"
+              (click)="deleteEmployee(employee.emplId!)">
+        Delete
+      </button>
+    </td>
+
+  </tr>
+</table>

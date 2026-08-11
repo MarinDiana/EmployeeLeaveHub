@@ -1,0 +1,42 @@
+<h2>Leave Workflow</h2>
+
+<label>
+  ID Cerere concediu:
+</label>
+
+<input
+  type="number"
+  [(ngModel)]="leaveRequestId">
+
+<button (click)="loadWorkflow()">
+  Vezi Workflow
+</button>
+
+<br><br>
+
+<table border="1">
+  <tr>
+    <th>Employee</th>
+    <th>Old status</th>
+    <th>New status</th>
+    <th>Data</th>
+    <th>Comment</th>
+  </tr>
+  <tr *ngFor="let workflow of workflows">
+    <td>
+      {{workflow.employeeName}}
+    </td>
+    <td>
+      {{workflow.oldStatus}}
+    </td>
+    <td>
+      {{workflow.currentStatus}}
+    </td>
+    <td>
+      {{workflow.changedAt}}
+    </td>
+    <td>
+      {{workflow.comment}}
+    </td>
+  </tr>
+</table>

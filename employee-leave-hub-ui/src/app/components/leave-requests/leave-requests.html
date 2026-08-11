@@ -1,0 +1,120 @@
+<h2>Leave Requests</h2>
+
+<button class="add-btn" (click)="showForm = !showForm">
+  Add Leave Request
+</button>
+
+<p class="error" *ngIf="message">
+  {{message}}
+</p>
+
+<div class="form-box" *ngIf="showForm">
+  <h3>New Leave Request</h3>
+  <label>
+    Employee:
+  </label>
+  <select [(ngModel)]="newRequest.employeeId">
+    <option [ngValue]="0">
+      Selecteaza angajat
+    </option>
+    <option
+      *ngFor="let emp of employees"
+      [ngValue]="emp.emplId">
+      {{emp.name}}
+    </option>
+  </select>
+  <label>
+    Leave Type:
+  </label>
+  <select [(ngModel)]="newRequest.leaveTypeId">
+    <option [ngValue]="0">
+      Selecteaza tip concediu
+    </option>
+    <option
+      *ngFor="let type of leaveTypes"
+      [ngValue]="type.leaveTypeId">
+      {{type.name}}
+    </option>
+  </select>
+  <label>
+    Start Date:
+  </label>
+  <input
+    type="date"
+    [(ngModel)]="newRequest.startDate">
+  <label>
+    End Date:
+  </label>
+  <input
+    type="date"
+    [(ngModel)]="newRequest.endDate">
+  <input
+    placeholder="Comment"
+    [(ngModel)]="newRequest.comment">
+  <button class="save-btn"
+          (click)="addLeaveRequest()">
+    Save
+  </button>
+</div>
+<p>
+  Total cereri: {{leaveRequests.length}}
+</p>
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Employee</th>
+    <th>Leave Type</th>
+    <th>Start</th>
+    <th>End</th>
+    <th>Days</th>
+    <th>Status</th>
+    <th>Comment</th>
+    <th>Actions</th>
+  </tr>
+  <tr *ngFor="let request of leaveRequests">
+    <td>{{request.leaveRequestId}}</td>
+    <td>{{request.employeeName}}</td>
+    <td>{{request.leaveTypeName}}</td>
+    <td>{{request.startDate}}</td>
+    <td>{{request.endDate}}</td>
+    <td>{{request.workingDays}}</td>
+    <td>
+<span
+  [class.approved]="request.status==='APPROVED'"
+  [class.rejected]="request.status==='REJECTED'"
+  [class.pending]="request.status==='PENDING'">
+{{request.status}}
+</span>
+    </td>
+    <td>{{request.comment}}</td>
+    <td>
+      <button
+        class="approve-btn"
+        *ngIf="request.status === 'PENDING'"
+        (click)="approveRequest(request.leaveRequestId!)">
+        Approve
+      </button>
+      <button
+        class="reject-btn"
+        *ngIf="request.status === 'PENDING'"
+        (click)="rejectRequest(request.leaveRequestId!)">
+        Reject
+      </button>
+      <button
+        class="delete-btn"
+        (click)="deleteRequest(request.leaveRequestId!)">
+        Delete
+      </button>
+      <button
+        class="history-btn"
+        (click)="openWorkflow(request.leaveRequestId!)">
+        History
+      </button>
+      <button
+        class="pdf-btn"
+        (click)="downloadPdf(request.leaveRequestId!)">
+        PDF
+      </button>
+    </td>
+  </tr>
+</table>

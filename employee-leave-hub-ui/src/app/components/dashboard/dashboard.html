@@ -1,0 +1,57 @@
+<h2>Dashboard</h2>
+
+<div class="cards">
+  <div class="card" routerLink="/employees">
+    <h3>Employees</h3>
+    <p>{{totalEmployees}}</p>
+  </div>
+
+  <div class="card" routerLink="/departments">
+    <h3>Departments</h3>
+    <p>{{totalDepartments}}</p>
+  </div>
+
+  <div class="card" routerLink="/leave-types">
+    <h3>Leave Types</h3>
+    <p>{{totalLeaveTypes}}</p>
+  </div>
+
+  <div class="card" routerLink="/leave-requests">
+    <h3>Leave Requests</h3>
+    <p>{{totalRequests}}</p>
+  </div>
+</div>
+
+<h3>Leave Request History</h3>
+<table border="1">
+  <tr>
+    <th>Angajat</th>
+    <th>Tip concediu</th>
+    <th>Start</th>
+    <th>End</th>
+    <th>Status</th>
+  </tr>
+
+  <tr *ngFor="let request of recentRequests">
+    <td>
+      {{request.employeeName}}
+    </td>
+
+    <td>
+      {{request.leaveTypeName}}
+    </td>
+
+    <td>
+      {{request.startDate}}
+    </td>
+
+    <td>
+      {{request.endDate}}
+    </td>
+
+    <td>
+      {{request.status}}
+    </td>
+
+  </tr>
+</table>

@@ -1,0 +1,107 @@
+<h2>Leave Types</h2>
+<button class="add-btn" (click)="showForm = !showForm">
+  Add Leave Type
+</button>
+<div class="form-box" *ngIf="showForm">
+  <h3>
+    {{ editMode ? 'Edit Leave Type' : 'New Leave Type' }}
+  </h3>
+  <input
+    placeholder="Name"
+    [(ngModel)]="newLeaveType.name">
+  <input
+    placeholder="Type Name"
+    [(ngModel)]="newLeaveType.typeName">
+  <input
+    placeholder="Code"
+    [(ngModel)]="newLeaveType.code">
+  <input
+    type="number"
+    placeholder="Max Days"
+    [(ngModel)]="newLeaveType.maxDays">
+  <label>
+    <input
+      type="checkbox"
+      [(ngModel)]="newLeaveType.requiresAttachment">
+    Requires Attachment
+  </label>
+  <label>
+    <input
+      type="checkbox"
+      [(ngModel)]="newLeaveType.requiresApproval">
+    Requires Approval
+  </label>
+  <label>
+    <input
+      type="checkbox"
+      [(ngModel)]="newLeaveType.paid">
+    Paid
+  </label>
+  <br>
+  <button
+    class="save-btn"
+    *ngIf="!editMode"
+    (click)="addLeaveType()">
+    Save
+  </button>
+  <button
+    class="update-btn"
+    *ngIf="editMode"
+    (click)="updateLeaveType()">
+    Update
+  </button>
+</div>
+<p>
+  Total tipuri concediu: {{leaveTypes.length}}
+</p>
+<table>
+ <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Type Name</th>
+    <th>Code</th>
+    <th>Max Days</th>
+    <th>Attachment</th>
+    <th>Approval</th>
+    <th>Paid</th>
+    <th>Actions</th>
+ </tr>
+  <tr *ngFor="let leaveType of leaveTypes">
+    <td>
+      {{leaveType.leaveTypeId}}
+    </td>
+    <td>
+      {{leaveType.name}}
+    </td>
+    <td>
+      {{leaveType.typeName}}
+    </td>
+    <td>
+      {{leaveType.code}}
+    </td>
+    <td>
+      {{leaveType.maxDays}}
+    </td>
+    <td>
+      {{leaveType.requiresAttachment}}
+    </td>
+    <td>
+      {{leaveType.requiresApproval}}
+    </td>
+    <td>
+      {{leaveType.paid}}
+    </td>
+    <td>
+      <button
+        class="edit-btn"
+        (click)="editLeaveType(leaveType)">
+        Edit
+      </button>
+      <button
+        class="delete-btn"
+        (click)="deleteLeaveType(leaveType.leaveTypeId!)">
+        Delete
+      </button>
+    </td>
+  </tr>
+</table>
